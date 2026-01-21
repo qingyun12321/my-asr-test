@@ -1,0 +1,7 @@
+fangjun /home/qingyun/openharmony/my-asr/data/enroll/fangjun-sr-1.wav
+fangjun /home/qingyun/openharmony/my-asr/data/enroll/fangjun-sr-2.wav
+fangjun /home/qingyun/openharmony/my-asr/data/enroll/fangjun-sr-3.wav
+leijun /home/qingyun/openharmony/my-asr/data/enroll/leijun-sr-1.wav
+leijun /home/qingyun/openharmony/my-asr/data/enroll/leijun-sr-2.wav
+liudehua /home/qingyun/openharmony/my-asr/data/enroll/liudehua-sr-1.wav
+liudehua /home/qingyun/openharmony/my-asr/data/enroll/liudehua-sr-2.wav
