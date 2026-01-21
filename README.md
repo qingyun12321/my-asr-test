@@ -1,4 +1,4 @@
-# my-asr
+# my-asr-test
 
 Offline speaker identification + VAD + ASR pipeline based on sherpa-onnx.
 It can listen to microphone input or system audio output (loopback/monitor).
@@ -6,8 +6,7 @@ It can listen to microphone input or system audio output (loopback/monitor).
 ## Setup (uv)
 
 ```bash
-uv venv .venv
-uv pip install -r requirements.txt
+uv sync
 ```
 
 ## WSL2 Audio Dependencies
@@ -21,7 +20,7 @@ sudo apt-get install -y portaudio19-dev libportaudio2 libasound2-dev
 
 ## Models
 
-All models live in `../models` by default. You must provide:
+All models live in `./models` by default. You must provide:
 
 - Speaker embedding model (default: `wespeaker_zh_cnceleb_resnet34.onnx`)
 - Silero VAD model (`silero_vad.onnx`)
@@ -33,7 +32,7 @@ ASR defaults to the Paraformer model in:
 
 You can override embedding model with `--embedding-model`.
 You can override ASR with `--paraformer` / `--tokens` (or other ASR model args).
-Relative model paths are resolved under `--model-dir` (default: `../models`).
+Relative model paths are resolved under `--model-dir` (default: `./models`).
 
 ## Enrollment (speaker.txt)
 
@@ -44,7 +43,7 @@ stem (e.g., `fangjun-sr-1.wav` -> `fangjun`).
 To force regeneration:
 
 ```bash
-python run.py --regenerate-speaker-file ...
+uv run python run.py --regenerate-speaker-file ...
 ```
 
 ## Run
@@ -52,15 +51,15 @@ python run.py --regenerate-speaker-file ...
 Microphone input:
 
 ```bash
-python run.py \
+uv run python run.py \
   --silero-vad-model silero_vad.onnx
 ```
 
 System audio (loopback/monitor):
 
 ```bash
-python run.py --list-devices
-python run.py \
+uv run python run.py --list-devices
+uv run python run.py \
   --input-source system \
   --input-device "<device name substring or index>" \
   --silero-vad-model silero_vad.onnx
